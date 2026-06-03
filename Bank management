@@ -1,0 +1,82 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+class BankAccount {
+private:
+    int accNo;
+    string name;
+    float balance;
+
+public:
+    void createAccount() {
+        cout << "\nEnter Account Number: ";
+        cin >> accNo;
+        cin.ignore();
+
+        cout << "Enter Account Holder Name: ";
+        getline(cin, name);
+
+        cout << "Enter Initial Balance: ";
+        cin >> balance;
+
+        ofstream file("accounts.txt", ios::app);
+        file << accNo << " " << name << " " << balance << endl;
+        file.close();
+
+        cout << "\nAccount Created Successfully!\n";
+    }
+
+    void displayAccounts() {
+        ifstream file("accounts.txt");
+
+        int acc;
+        string nm;
+        float bal;
+
+        cout << "\n--- Account Details ---\n";
+
+        while (file >> acc >> nm >> bal) {
+            cout << "\nAccount No : " << acc;
+            cout << "\nName       : " << nm;
+            cout << "\nBalance    : " << bal << endl;
+        }
+
+        file.close();
+    }
+};
+
+int main() {
+    BankAccount b;
+    int choice;
+
+    do {
+        cout << "\n====== BANK MANAGEMENT SYSTEM ======\n";
+        cout << "1. Create Account\n";
+        cout << "2. View Accounts\n";
+        cout << "3. Exit\n";
+        cout << "Enter Choice: ";
+        cin >> choice;
+
+        switch(choice) {
+            case 1:
+                b.createAccount();
+                break;
+
+            case 2:
+                b.displayAccounts();
+                break;
+
+            case 3:
+                cout << "\nThank You!\n";
+                break;
+
+            default:
+                cout << "\nInvalid Choice!\n";
+        }
+
+    } while(choice != 3);
+
+    return 0;
+}
